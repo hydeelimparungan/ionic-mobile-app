@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Stored Accounts</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .account { border: 1px solid #ccc; padding: 10px; margin: 10px 0; background: #f9f9f9; }
+        .warning { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Stored User Accounts</h1>
+    <div class="warning">⚠️ This shows your stored account data. Keep passwords secure!</div>
+    
+    <h2>User Accounts (userAccounts)</h2>
+    <div id="userAccounts"></div>
+    
+    <h2>User Profile (userProfile)</h2>
+    <div id="userProfile"></div>
+    
+    <h2>Current User (currentUser)</h2>
+    <div id="currentUser"></div>
+    
+    <script>
+        function displayStorage() {
+            // Display userAccounts
+            const userAccounts = JSON.parse(localStorage.getItem('userAccounts') || '[]');
+            const userAccountsDiv = document.getElementById('userAccounts');
+            if (userAccounts.length === 0) {
+                userAccountsDiv.innerHTML = '<p>No user accounts found</p>';
+            } else {
+                userAccountsDiv.innerHTML = userAccounts.map((account, index) => 
+                    `<div class="account">
+                        <strong>Account ${index + 1}:</strong><br>
+                        Email: ${account.email}<br>
+                        Name: ${account.name}<br>
+                        Password: ${account.password}<br>
+                        Year Level: ${account.yearLevel || 'Not set'}
+                    </div>`
+                ).join('');
+            }
+            
+            // Display userProfile
+            const userProfile = JSON.parse(localStorage.getItem('userProfile') || '{}');
+            const userProfileDiv = document.getElementById('userProfile');
+            if (Object.keys(userProfile).length === 0) {
+                userProfileDiv.innerHTML = '<p>No user profile found</p>';
+            } else {
+                userProfileDiv.innerHTML = `<div class="account">
+                    <strong>Profile:</strong><br>
+                    Name: ${userProfile.name}<br>
+                    Email: ${userProfile.email}<br>
+                    Year Level: ${userProfile.yearLevel || 'Not set'}
+                </div>`;
+            }
+            
+            // Display currentUser
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            const currentUserDiv = document.getElementById('currentUser');
+            if (Object.keys(currentUser).length === 0) {
+                currentUserDiv.innerHTML = '<p>No current user found</p>';
+            } else {
+                currentUserDiv.innerHTML = `<div class="account">
+                    <strong>Current User:</strong><br>
+                    Name: ${currentUser.name}<br>
+                    Email: ${currentUser.email}<br>
+                    Is New Account: ${currentUser.isNewAccount}
+                </div>`;
+            }
+        }
+        
+        displayStorage();
+    </script>
+</body>
+</html>

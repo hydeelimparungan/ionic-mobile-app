@@ -1,0 +1,7 @@
+{
+  "name": "StudentOrganizer",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
